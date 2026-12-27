@@ -78,7 +78,6 @@ app.get("/api/health", (req, res) => {
 // ==========================================
 
 app.use("/api/media", mediaRoutes);
-
 // ==========================================
 // API INFORMATION
 // ==========================================
@@ -92,7 +91,9 @@ app.get("/api", (req, res) => {
             "GET /",
             "GET /api",
             "GET /api/health",
-            "POST /api/media/analyze"
+            "POST /api/media/analyze",
+            "GET /api/media/metadata",
+            "GET /api/media/files"
         ]
     });
 });
