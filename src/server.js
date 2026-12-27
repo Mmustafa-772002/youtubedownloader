@@ -6,6 +6,8 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 
+const mediaRoutes = require("./routes/mediaRoutes");
+
 const app = express();
 
 // ==========================================
@@ -72,6 +74,12 @@ app.get("/api/health", (req, res) => {
 });
 
 // ==========================================
+// MEDIA ROUTES
+// ==========================================
+
+app.use("/api/media", mediaRoutes);
+
+// ==========================================
 // API INFORMATION
 // ==========================================
 
@@ -81,21 +89,10 @@ app.get("/api", (req, res) => {
         application: "YouTube Downloader API",
         version: "1.0.0",
         endpoints: [
-            {
-                method: "GET",
-                path: "/",
-                description: "API welcome message"
-            },
-            {
-                method: "GET",
-                path: "/api",
-                description: "API information"
-            },
-            {
-                method: "GET",
-                path: "/api/health",
-                description: "API health check"
-            }
+            "GET /",
+            "GET /api",
+            "GET /api/health",
+            "POST /api/media/analyze"
         ]
     });
 });
@@ -130,6 +127,7 @@ app.use((err, req, res, next) => {
 // ==========================================
 
 const server = app.listen(PORT, "0.0.0.0", () => {
+
     console.log("");
     console.log("====================================");
     console.log("       YOUTUBE DOWNLOADER API");
@@ -139,14 +137,20 @@ const server = app.listen(PORT, "0.0.0.0", () => {
     console.log("Status      : Running");
     console.log("====================================");
     console.log("");
+
 });
 
-// Graceful shutdown
+// ==========================================
+// GRACEFUL SHUTDOWN
+// ==========================================
+
 process.on("SIGTERM", () => {
+
     console.log("SIGTERM received. Closing server...");
 
     server.close(() => {
         console.log("Server closed.");
         process.exit(0);
     });
+
 });
